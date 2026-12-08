@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f5f8">
+<title>Interactive Chip Selection UI Upgrade</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="hero">
+  <h1>INTERACTIVE CHIP SELECTION<br>UI UPGRADE</h1>
+  <p>HTML | CSS | JS</p>
+</header>
+<main class="page">
+  <section class="basic-section">
+    <h2>BASIC CHIP SELECTION</h2>
+    <div class="basic-card">
+      <div class="section-top"><span>Available Topics</span><strong id="basicCount">0 / 6 selected</strong></div>
+      <div class="basic-chips" id="basicChips">
+        <button class="basic-chip" type="button" aria-pressed="false">UI Design</button>
+        <button class="basic-chip" type="button" aria-pressed="false">Web Design</button>
+        <button class="basic-chip" type="button" aria-pressed="false">Animation</button>
+        <button class="basic-chip" type="button" aria-pressed="false">Frontend</button>
+        <button class="basic-chip" type="button" aria-pressed="false">Prototyping</button>
+        <button class="basic-chip" type="button" aria-pressed="false">Typography</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="premium-section">
+    <h2>PREMIUM CHIP SELECTION</h2>
+    <div class="premium-card">
+      <div class="selected-panel">
+        <div class="panel-heading">
+          <div><strong>Your Selection</strong><small>Your interests in one place</small></div>
+          <span class="selected-count" id="selectedCount">0 SELECTED</span>
+        </div>
+        <div class="selected-chips" id="selectedChips" aria-live="polite"></div>
+        <div class="empty-selection" id="emptySelection">
+          <span class="empty-icon">♧</span>
+          <span>No topics selected yet</span>
+        </div>
+      </div>
+      <div class="explore-section">
+        <div class="explore-heading"><strong>Explore Categories</strong><span>Tap to add</span></div>
+        <div class="premium-chips" id="premiumChips">
+          <button class="premium-chip" type="button" data-chip="Web Design" aria-pressed="false"><span class="chip-icon">▣</span><span>Web Design</span><span class="chip-action">+</span></button>
+          <button class="premium-chip" type="button" data-chip="UX Research" aria-pressed="false"><span class="chip-icon">♧</span><span>UX Research</span><span class="chip-action">+</span></button>
+          <button class="premium-chip" type="button" data-chip="Creative Coding" aria-pressed="false"><span class="chip-icon">‹/›</span><span>Creative Coding</span><span class="chip-action">+</span></button>
+          <button class="premium-chip" type="button" data-chip="3D Design" aria-pressed="false"><span class="chip-icon">◇</span><span>3D Design</span><span class="chip-action">+</span></button>
+          <button class="premium-chip" type="button" data-chip="Typography" aria-pressed="false"><span class="chip-icon">T</span><span>Typography</span><span class="chip-action">+</span></button>
+          <button class="premium-chip" type="button" data-chip="Illustration" aria-pressed="false"><span class="chip-icon">◉</span><span>Illustration</span><span class="chip-action">+</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="follow">FOLLOW FOR MORE UI INSPIRATION</div>
+
+  <section class="code-panels" aria-label="HTML, CSS and JavaScript code previews">
+    <article class="code-panel">
+      <div class="code-head"><span class="traffic"><i></i><i></i><i></i></span>HTML</div>
+      <pre><code>&lt;div class="selected-panel"&gt;
+  &lt;div class="panel-heading"&gt;
+    &lt;strong&gt;Your Selection&lt;/strong&gt;
+    &lt;span class="selected-count"&gt;
+      3 SELECTED
+    &lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class="selected-chips"&gt;&lt;/div&gt;
+  &lt;div class="empty-selection"&gt;
+    No topics selected yet
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="explore-section"&gt;
+  &lt;button class="premium-chip"
+    data-chip="Web Design"&gt;
+    Web Design
+  &lt;/button&gt;
+&lt;/div&gt;</code></pre>
+    </article>
+    <article class="code-panel">
+      <div class="code-head"><span class="traffic"><i></i><i></i><i></i></span>CSS</div>
+      <pre><code>.selected-count {
+  background: #E8EBFF;
+  color: #6255C7;
+}
+.selected-chip {
+  background: linear-gradient(135deg,
+    #F4F4E5, #7C3AED);
+  box-shadow: 0 4px 12px rgba(99,75,220,.16);
+  animation: chipEnter .35s cubic-bezier(.2,.8,.2,1);
+}
+.premium-chip {
+  border: 1px solid #E4E6F0;
+  border-radius: 16px;
+  background: #FFFFFF;
+  color: #596078;
+  transition: all .28s ease;
+}
+.premium-chip.active {
+  border-color: #B7A8F2;
+  color: #6843C5;
+}</code></pre>
+    </article>
+    <article class="code-panel code-wide">
+      <div class="code-head"><span class="traffic"><i></i><i></i><i></i></span>JavaScript</div>
+      <pre><code>selectedContainer.addEventListener("click", e =&gt; {
+  const chip = e.target.closest(".selected-chip");
+  if (!chip) return;
+  const topic = chip.dataset.selectedChip;
+  if (chip.classList.contains("is-removing")) return;
+  chip.classList.add("is-removing");
+  setTimeout(() =&gt; {
+    selectedTopics.delete(topic);
+    renderSelectedChips();
+  }, 220);
+});</code></pre>
+    </article>
+  </section>
+</main>
+<script src="js/app.js"></script>
+</body>
+</html>
